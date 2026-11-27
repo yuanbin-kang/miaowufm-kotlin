@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Android 11+ 仅允许查询已声明的安全环境相关软件。 -->
+    <queries>
+        <package android:name="com.topjohnwu.magisk" />
+        <package android:name="io.github.vvb2060.magisk" />
+        <package android:name="me.weishu.kernelsu" />
+        <package android:name="me.bmax.apatch" />
+        <package android:name="eu.chainfire.supersu" />
+        <package android:name="com.noshufou.android.su" />
+        <package android:name="com.noshufou.android.su.elite" />
+        <package android:name="com.kingroot.kinguser" />
+        <package android:name="com.kingo.root" />
+        <package android:name="com.kingouser.com" />
+        <package android:name="org.lsposed.manager" />
+        <package android:name="de.robv.android.xposed.installer" />
+        <package android:name="com.solohsu.android.edxp.manager" />
+        <package android:name="org.meowcat.edxposed.manager" />
+        <package android:name="com.saurik.substrate" />
+        <package android:name="me.weishu.exp" />
+        <package android:name="com.wind.cotter" />
+        <package android:name="com.lody.virtual" />
+        <package android:name="io.va.exposed" />
+        <package android:name="com.vmos.pro" />
+        <package android:name="com.vmos.app" />
+        <package android:name="com.vmos.cn" />
+        <package android:name="com.x8zs.sandbox" />
+        <package android:name="com.f1player" />
+        <package android:name="com.excelliance.dualaid" />
+        <package android:name="com.lbe.parallel" />
+        <package android:name="com.lbe.parallel.intl" />
+        <package android:name="com.parallel.space.lite" />
+        <package android:name="com.bly.dkplat" />
+        <package android:name="com.bly.dkplat.pro" />
+        <package android:name="com.koushikdutta.superuser" />
+        <package android:name="com.thirdparty.superuser" />
+        <package android:name="com.yellowes.su" />
+        <package android:name="eu.chainfire.supersu.pro" />
+        <package android:name="me.phh.superuser" />
+        <package android:name="com.devadvance.rootcloak" />
+        <package android:name="com.devadvance.rootcloakplus" />
+        <package android:name="com.amphoras.hidemyroot" />
+        <package android:name="com.amphoras.hidemyrootadfree" />
+        <package android:name="com.formyhm.hiderootPremium" />
+        <package android:name="com.zachspong.temprootremovejb" />
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="org.lsposed.lspatch" />
+        <package android:name="com.chelpus.lackypatch" />
+        <package android:name="bin.mt.plus" />
+        <package android:name="bin.mt.plus.canary" />
+        <package android:name="com.guoshi.httpcanary" />
+        <package android:name="com.guoshi.httpcanary.premium" />
+        <package android:name="com.minhui.networkcapture" />
+        <package android:name="app.greyshirts.sslcapture" />
+        <package android:name="com.emanuelef.remote_capture" />
+        <package android:name="com.reqable.android" />
+        <package android:name="com.charlesproxy.android" />
+        <package android:name="com.fiddler.android" />
+        <package android:name="org.proxydroid" />
+        <package android:name="com.github.megatronking.netbare" />
+        <package android:name="com.evbadroid.proxymon" />
+        <package android:name="com.zune.gamekiller" />
+        <package android:name="com.cih.game_cih" />
+    </queries>
+
+    <application
+        android:name=".MiaoWuFMApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@drawable/logo_miaowu"
+        android:roundIcon="@drawable/logo_miaowu"
+        android:label="@string/app_name"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MiaoWuFMPlayer"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:enableOnBackInvokedCallback="true"
+        tools:replace="android:usesCleartextTraffic,android:networkSecurityConfig"
+        tools:targetApi="35">
+
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/miaowu_file_paths" />
+        </provider>
+
+        <service
+            android:name=".notification.PlaybackNotificationService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <service
+            android:name=".web.LanWebService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="用户主动开启的局域网本地 Web 控制/离线媒体服务" />
+        </service>
+
+        <activity
+            android:name=".ui.comic.ComicSourceLoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MiaoWuFMPlayer" />
+        <activity
+            android:name=".crash.CrashLogActivity"
+            android:exported="false"
+            android:process=":crash"
+            android:taskAffinity="${applicationId}.crash"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.MiaoWuFMPlayer" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:enableOnBackInvokedCallback="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- 自定义 Scheme：作为所有浏览器均可使用的稳定兜底。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="miaowufm" android:host="invite" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="miaowufm" android:host="social-login" />
+            </intent-filter>
+
+            <!-- Android App Links：服务器通过 /.well-known/assetlinks.json 验证签名后可直接唤起。 -->
+            <intent-filter
+                android:autoVerify="true"
+                tools:ignore="IntentFilterUniqueDataAttributes">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="mwfm.cn" android:pathPrefix="/invite" />
+                <data android:scheme="https" android:host="mwfm.cn" android:pathPrefix="/i" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="miaowufm.com" android:pathPrefix="/invite" />
+            </intent-filter>
+
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 兼容旧通知栏资源名：夜间模式同样使用灰色/白色透明系，不使用主题色。 -->
+    <color name="miaowu_notification_primary">#DADCE0</color>
+    <color name="miaowu_notification_subtitle_button_bg">#22FFFFFF</color>
+</resources>

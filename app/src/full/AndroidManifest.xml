@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        仅 full 变体包含腾讯云播放器。
+        LiteAV 播放普通 URL 时会在设备本机创建随机端口的 HTTP 回环代理，
+        再由内部解码器读取 http://127.0.0.1:<port>/proxy/...。
+        因此 full 变体必须允许该本机代理；lite 变体仍沿用 main 的 HTTPS-only 策略。
+    -->
+    <application
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config_tencent"
+        tools:replace="android:usesCleartextTraffic,android:networkSecurityConfig" />
+
+</manifest>

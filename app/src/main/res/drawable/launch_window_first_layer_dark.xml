@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/launch_window_dark_background" />
+    <item android:gravity="center">
+        <bitmap
+            android:alpha="0.58"
+            android:gravity="center"
+            android:src="@drawable/splash_resource_slogan_launch"
+            android:tint="#FFF5F4FF" />
+    </item>
+</layer-list>

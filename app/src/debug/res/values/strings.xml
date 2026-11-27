@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Debug 与 Release 使用不同 applicationId，可同时安装；明确标记启动器避免误开旧 Release。 -->
+    <string name="app_name">喵呜FM Debug</string>
+</resources>

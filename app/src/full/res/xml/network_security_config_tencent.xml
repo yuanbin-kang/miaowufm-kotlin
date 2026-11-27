@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        腾讯 LiteAV 内部使用随机端口的 127.0.0.1 HTTP 代理读取媒体流。
+        该配置只进入 full 变体；业务接口及资源地址仍由应用代码使用 HTTPS。
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

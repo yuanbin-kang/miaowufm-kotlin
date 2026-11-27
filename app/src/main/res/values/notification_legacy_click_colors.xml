@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 兼容旧通知栏资源名：全部改为灰色系，避免任何点击/选中状态继续使用主题色。 -->
+    <color name="miaowu_notification_primary">#5F6368</color>
+    <color name="miaowu_notification_subtitle_button_bg">#145F6368</color>
+</resources>
